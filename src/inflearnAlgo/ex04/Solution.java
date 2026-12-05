@@ -1,6 +1,8 @@
 package inflearnAlgo.ex04;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Scanner;
 
 public class Solution {
@@ -26,8 +28,13 @@ public class Solution {
         return sb.toString();
     }
 
-    String answer(String string){
-        return "";
+    List<String> answer(String[] string){
+        ArrayList<String> answer=new ArrayList<>();
+        for (String x :string){
+            String temp = new StringBuilder(x).reverse().toString();
+            answer.add(temp);
+        }
+        return answer;
     }
 
 }
