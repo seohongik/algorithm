@@ -1,9 +1,6 @@
-package ex11;
-
 import java.util.*;
 
 public  class Solution {
-
     public String solution(String s){
         StringBuilder sb = new StringBuilder();
         s=s+" ";
@@ -16,17 +13,15 @@ public  class Solution {
                 count++;
             }else if(s.charAt(lt)!=s.charAt(rt)) {
                 sb.append(s.charAt(lt));
-                sb.append(count);
+                if (count > 1) sb.append(count);
                 lt=rt;
                 rt++;
                 count = 1;
             }
         }
-        return sb.toString().replace("1","").trim();
+        return sb.toString();
     }
-
     public String answer(String string){
-
         return "";
     }
 }
@@ -34,7 +29,6 @@ public  class Solution {
 class Main{
 
     public static void main(String[] args) {
-
         Solution solution = new Solution();
         Scanner sc = new Scanner(System.in);
         System.out.println(solution.solution(sc.next()));
