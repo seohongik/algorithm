@@ -1,4 +1,4 @@
-package ex08;
+package inflearnAlgo.ex08;
 
 import java.util.Scanner;
 
