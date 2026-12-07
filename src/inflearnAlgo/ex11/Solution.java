@@ -1,3 +1,5 @@
+package inflearnAlgo.ex11
+
 import java.util.*;
 
 public  class Solution {
