@@ -1,4 +1,4 @@
-package ex13;
+package inflearnAlgo.ex13;
 
 import java.util.Scanner;
 
