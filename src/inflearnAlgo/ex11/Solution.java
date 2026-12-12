@@ -24,7 +24,22 @@ public  class Solution {
         return sb.toString();
     }
     public String answer(String string){
-        return "";
+        String ans = "";
+        string = string+" ";
+        int cnt =1;
+        for(int i=0;i<string.length()-1;i++){
+            if(string.charAt(i)==string.charAt(i+1)){
+                cnt++;
+            }else {
+                ans+=string.charAt(i);
+                if(cnt>1){
+                    ans+=cnt;
+                    cnt=1;
+                }
+            }
+        }
+
+        return ans;
     }
 }
 

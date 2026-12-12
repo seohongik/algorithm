@@ -14,8 +14,13 @@ public  class Solution {
 
     public int answer(String string){
 
-
-        return 0;
+        int answer = 0;
+        for(char ch : string.toCharArray()){
+            if(ch >= 48 && ch <= 57){
+                answer= answer *10 + (ch - 48);
+            }
+        }
+        return answer;
     }
 }
 

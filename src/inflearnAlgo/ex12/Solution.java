@@ -24,9 +24,17 @@ public  class Solution {
         return sb.toString();
     }
 
-    public String answer(String string){
+    public String answer(int n ,String string){
 
-        return "";
+        String ans ="";
+        for(int i=0;i<n;i++){
+            String temp = string.substring(0,7).replace("#","1").replace("*","0");
+            int num = Integer.parseInt(temp,2);
+            ans += (char)num;
+            string= string.substring(7);
+        }
+
+        return ans;
     }
 }
 

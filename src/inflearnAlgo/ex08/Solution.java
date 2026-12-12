@@ -25,8 +25,18 @@ public  class Solution {
 
     public String answer(String string){
 
+        String answer = "NO";
+        string = string.toUpperCase().replaceAll("[^A-Z]","");
+        String temp = string;
 
-        return "";
+        StringBuffer sb = new StringBuffer();
+        temp=sb.append(temp).reverse().toString();
+
+        if(string.equals(temp)){
+            answer = "YES";
+        }
+
+        return answer;
     }
 }
 

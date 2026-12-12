@@ -36,9 +36,32 @@ public  class Solution {
         return sb.toString().trim();
     }
 
-    public String answer(String string){
+    public int[] answer(String string,char t){
+        int[] ans = new int[string.length()];
 
-        return "";
+        int p=1000;
+        for (int i=0; i<string.length(); i++){
+            if(string.charAt(i)==t){
+                p=0;
+                ans[i]=p;
+            }else {
+                p++;
+                ans[i]=p;
+            }
+        }
+
+        p=1000;
+        for (int i=string.length()-1; i>=0; i--){
+            if(string.charAt(i)==t){
+                p=0;
+            }else {
+                p++;
+                ans[i]=Math.min(ans[i],p);
+            }
+        }
+
+
+        return ans;
     }
 }
 
