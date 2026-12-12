@@ -1,4 +1,4 @@
-package inflearnAlgo.ex11
+package inflearnAlgo.ex11;
 
 import java.util.*;
 
