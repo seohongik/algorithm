@@ -14,14 +14,11 @@ public class Solution {
         int max =0;
         char key =0;
         for (int i='A'; i<='C'; i++){
-
             int values=map.get((char)i);
-
             if(values>max){
                 max=values;
                 key = (char)i;
             }
-
         }
 
         return key;
