@@ -2,6 +2,7 @@ package inflearnAlgo;
 
 import java.util.Arrays;
 import java.util.Scanner;
+
 /*
 1단계: 재귀 감 잡기
 
@@ -18,8 +19,10 @@ import java.util.Scanner;
 7. 중복순열: 1~3 중 2개를 중복 허용해서 뽑기 → 11 12 13 21 22 23 31 32 33. 갈림길이 두 개가 아니라 N개가 돼요.
 8. 순열: 1~3 중 2개를 중복 없이 뽑기 → 12 13 21 23 31 32. 이미 쓴 숫자를 기억하는 visited가 필요해요. 처음 바둑이 코드에서 쓰려던 그 visited가 여기서 제대로 쓰여요.
 9. 조합: 1~4 중 2개 뽑기 → 12 13 14 23 24 34. 순서만 다른 건 같은 걸로 쳐요.
-* 
+*
 */
+
+
 public class SelfKit {
     public String[] solution(int n) {
         String ans1 = fnc1(1,n,new StringBuilder());
@@ -27,7 +30,9 @@ public class SelfKit {
         String ans3 = String.valueOf(fnc3(0, n,0));
         StringBuilder sv = new StringBuilder();
         fnc4(n,sv);
-        return new String[]{ans1,String.valueOf(ans2),ans3, String.valueOf(sv)};
+
+        int ans5 = fnc5(n);
+        return new String[]{ans1,String.valueOf(ans2),ans3, String.valueOf(sv), String.valueOf(ans5)};
     }
 
     //1-1번 문제
@@ -69,6 +74,11 @@ public class SelfKit {
             fnc4(n / 2, sb);     // 먼저 끝까지 내려가고
             sb.append(n % 2);    // 돌아오면서 붙이기
         }
+    }
+    //1-5번 문제
+    private int fnc5(int n) {
+        if (n <= 1) return n;
+        return fnc5(n-1)+fnc5(n-2);
     }
 }
 
