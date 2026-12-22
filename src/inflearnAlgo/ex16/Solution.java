@@ -16,8 +16,32 @@ public class Solution {
         return array;
     }
 
-    public String answer(int n) {
-        return null;
+
+    public int[] answer(int n) {
+
+        int[] array = new int[n];
+        array[0]=1;
+        array[1]=1;
+        int sum = 0;
+        for (int i=2; i<n; i++){
+            sum=array[i-2]+array[i-1];
+            array[i+1]=sum;
+        }
+        return array;
+    }
+
+    public void answer2(int n) {
+
+        int a = 1;
+        int b = 1;
+        int c = 0;
+        System.out.print(a+" "+b+" ");
+        for (int i = 2; i<n; i++){
+            c = a+b;
+            System.out.print(c+" ");
+            a = b;
+            b = c;
+        }
     }
 }
 

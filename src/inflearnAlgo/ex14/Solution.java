@@ -17,8 +17,15 @@ public class Solution {
     }
 
     public int answer(int n, int[] s){
-
-        return 0;
+        int count = 1;
+        int max = s[0];
+        for (int i = 1; i < s.length; i++) {
+            if (s[i] > max) {
+                count++;
+                max = s[i];
+            }
+        }
+        return count;
     }
 }
 
@@ -34,6 +41,6 @@ class Main{
             array[i] = sc.nextInt();
             i++;
         }
-        System.out.println(solution.solution(n,array));
+        System.out.print(solution.solution(n,array));
     }
 }

@@ -51,6 +51,21 @@ public class Solution {
 
         return list;
     }
+
+    private int[] answer(int n, int[] arr){
+        int[] answer = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            int cnt = 1;
+            for (int j = 0; j < n; j++) {
+                if(arr[j]>arr[i]){
+                    cnt++;
+                }
+            }
+            answer[i] = cnt;
+        }
+        return answer;
+    }
 }
 
 class Main{
@@ -77,7 +92,7 @@ class Main{
 
         }
 
-        System.out.println(sb.toString());
+        System.out.print(sb.toString());
 
     }
 }

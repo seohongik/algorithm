@@ -17,9 +17,16 @@ public  class Solution {
         return sb.toString();
     }
 
-    public String answer(String string){
+    public String answer(int n, int[] s){
+        StringBuilder sb = new StringBuilder();
+        sb.append(s[0]).append(" ");
 
-        return "";
+        for (int i = 1; i < s.length; i++) {
+            if (s[i] > s[i - 1]) {
+                sb.append(s[i]).append(" ");
+            }
+        }
+        return sb.toString();
     }
 }
 

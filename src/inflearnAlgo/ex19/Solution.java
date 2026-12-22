@@ -5,7 +5,7 @@ import java.util.Scanner;
 
 public class Solution {
 
-    public int solution(int a ,int[] array) {
+    public int solution(int n ,int[] array) {
 
         // 합 배열 공식 이용함
         int[] sum = new int[array.length+1];
@@ -18,11 +18,21 @@ public class Solution {
             }
             sum[i] = sum[i - 1] + array[i];
         }
-        return sum[a]==0?sum[a-1]:sum[a];
+        return sum[n]==0?sum[n-1]:sum[n];
     }
 
-    public int answer(int n) {
-        return 0;
+    public int answer(int n,int[] array) {
+        int ans = 0;
+        int cnt = 0;
+        for (int i = 0; i <= n; i++) {
+            if(array[i]==1) {
+                cnt++;
+                ans += cnt;
+            }else {
+                cnt = 0;
+            }
+        }
+        return ans;
     }
 }
 

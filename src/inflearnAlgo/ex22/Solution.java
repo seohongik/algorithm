@@ -17,7 +17,6 @@ public class Solution {
 
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
-
                 for (int d = 0; d < 4; d++) {
                     int curr = grid[r][c];
                     int nr = r + dr[d];
@@ -31,7 +30,7 @@ public class Solution {
                         vertexs[r][c] = 1;
                     }else {
                         vertexs[r][c] = 0;
-                        break;
+                        break; // 이것도 핵심
                     }
                 }
             }
@@ -40,8 +39,31 @@ public class Solution {
         return Arrays.stream(vertexs).flatMapToInt(Arrays::stream).sum();
     }
 
-    public int answer(int n) {
-        return 0;
+    public int answer(int[][] grid) {
+
+        int rows = grid.length;
+        int cols = grid[0].length;
+
+        int answer = 0;
+
+        for (int r = 0; r < rows; r++) {
+            boolean isVertex = true;
+            for (int c = 0; c < cols; c++) {
+                for (int d = 0; d < 4; d++) {
+                    int nr = r+dr[d];
+                    int nc = c+dc[d];
+
+                    if(nr < 0 || nr >= rows || nc < 0 || nc >= cols && grid[nr][nc]>=grid[r][c]){
+                        isVertex = false;
+                        break;
+                    }
+                }
+                if(isVertex){
+                    answer++;
+                }
+            }
+        }
+        return answer;
     }
 }
 

@@ -28,6 +28,28 @@ public class Solution {
         return Math.max(max,Math.max(cross1,cross2));
     }
 
+    private int answer(int[][] grid){
+        int answer = Integer.MIN_VALUE;
+
+        for (int r = 0; r < grid.length; r++) {
+            int sum1 = 0;
+            int sum2 = 0;
+            for (int c = 0; c < grid[0].length; c++) {
+                 sum1 += grid[r][c];
+                 sum2 += grid[c][r];
+            }
+            answer = Math.max(answer, Math.max(sum1, sum2));
+        }
+        int sum1 = 0;
+        int sum2 = 0;
+        for (int r = 0; r < grid.length; r++) {
+            sum1 += grid[r][r];
+            sum2 += grid[r][grid.length - r - 1];
+        }
+        answer = Math.max(answer, Math.max(sum1, sum2));
+        return answer;
+    }
+
 }
 
 class Main{

@@ -7,7 +7,7 @@ import java.util.Scanner;
 
 public class Solution {
 
-    public List<Integer> solution(int n,int[] array) {
+    public List<Integer> solution(int n, int[] array) {
 
         List<Integer> list = new ArrayList<>();
         for (int i=0; i<array.length; i++) {
@@ -35,8 +35,30 @@ public class Solution {
         return result[n];
     }
 
-    public int answer(int n) {
-        return 0;
+    public List<Integer> answer(int n , int[] array) {
+        List<Integer> list = new ArrayList<>();
+        for (int i=0; i<n; i++){
+            int temp = array[i];
+            int res = 0;
+            while (temp>0){ // 뒤집기
+                int t = temp%10;
+                res = res*10+t;
+                temp /= 10;
+            }
+
+            if(isPrime(res)){
+                list.add(temp);
+            }
+        }
+        return list;
+    }
+
+    private boolean isPrime(int n){
+        if(n==1) return false;
+        for (int i=2; i<=n; i++){
+            if(n%i==0) return false;
+        }
+        return true;
     }
 }
 

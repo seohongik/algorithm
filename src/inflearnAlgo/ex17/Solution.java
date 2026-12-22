@@ -5,6 +5,7 @@ import java.util.Scanner;
 
 public class Solution {
 
+    // 에라토스 테네스 체
     public int solution(int n) {
         int[] result = new int[n+1];
 
@@ -23,7 +24,17 @@ public class Solution {
     }
 
     public int answer(int n) {
-        return 0;
+        int[] result = new int[n+1];
+        int count = 0;
+        for (int i=2; i<=n; i++){
+            if(result[i]==0) {
+                count++;
+                for (int j=i; j<=n; j+=i) { // 배수를 안에서 판단단한다.. 핵심
+                    result[j] = 1;
+                }
+            }
+        }
+        return count;
     }
 }
 
