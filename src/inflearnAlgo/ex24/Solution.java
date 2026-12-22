@@ -26,7 +26,7 @@ public class Solution {
 
     public int answer(int n,int m , int[][] arrays) {
 
-        // n =4 , m= 3
+        // n=학생수 , m=테스트 수
         //i = 학생번호  j = 학생번호 (맨토 맨티 학생 조합) => n
         //k = 테스트 번호 m-1
         //s = 등수 n-1
