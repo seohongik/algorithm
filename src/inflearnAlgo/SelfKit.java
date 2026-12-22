@@ -44,16 +44,6 @@ public class SelfKit {
         List<Set<Integer>> list = new ArrayList<>();
         List<Set<Integer>> res = new ArrayList<>();
         fnc6(0,new int[]{1, 3, 5, 6, 7, 10},curr,list,6,remove,res);
-
-        if(res.size()>0){
-            return "YES";
-        }else {
-            return "NO";
-        }
-
-        System.out.println("부분 집합  "+list);
-
-
         return new String[]{ans1,String.valueOf(ans2),ans3, String.valueOf(sv), String.valueOf(ans5)};
     }
 
@@ -111,7 +101,7 @@ public class SelfKit {
     private void fnc6(int p, int[] array, Set<Integer> current, List<Set<Integer>> list, int last, Set<Integer> remove,List<Set<Integer>> res) {
         if (p >= last) {
             list.add(new TreeSet<>(current));
-            
+
             /*
             addSum = current.stream().mapToLong(Integer::longValue).sum();
             removeSum = remove.stream().mapToLong(Integer::longValue).sum();
