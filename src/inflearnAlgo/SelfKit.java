@@ -1,7 +1,7 @@
 package inflearnAlgo;
 
-import java.util.Arrays;
-import java.util.Scanner;
+import java.util.*;
+import java.util.stream.Collectors;
 
 /*
 1단계: 재귀 감 잡기
@@ -26,12 +26,34 @@ import java.util.Scanner;
 public class SelfKit {
     public String[] solution(int n) {
         String ans1 = fnc1(1,n,new StringBuilder());
+
         int ans2= fnc2(n);
+
         String ans3 = String.valueOf(fnc3(0, n,0));
+
         StringBuilder sv = new StringBuilder();
         fnc4(n,sv);
 
-        int ans5 = fnc5(n);
+
+        memo = new long[n + 1];
+        long ans5 = fnc5(n);
+
+        Set<Integer> curr = new TreeSet<>();
+        Set<Integer> add= new TreeSet<>();
+        Set<Integer> remove= new TreeSet<>();
+        List<Set<Integer>> list = new ArrayList<>();
+        List<Set<Integer>> res = new ArrayList<>();
+        fnc6(0,new int[]{1, 3, 5, 6, 7, 10},curr,list,6,remove,res);
+
+        if(res.size()>0){
+            return "YES";
+        }else {
+            return "NO";
+        }
+
+        System.out.println("부분 집합  "+list);
+
+
         return new String[]{ans1,String.valueOf(ans2),ans3, String.valueOf(sv), String.valueOf(ans5)};
     }
 
@@ -76,9 +98,40 @@ public class SelfKit {
         }
     }
     //1-5번 문제
-    private int fnc5(int n) {
+    long[] memo;
+    private long fnc5(int n) {
         if (n <= 1) return n;
-        return fnc5(n-1)+fnc5(n-2);
+        if (memo[n] != 0) return memo[n];      // 이미 계산했으면 바로 꺼내기
+        return memo[n] = fnc5(n - 1) + fnc5(n - 2);  // 계산하고 저장
+    }
+
+    long addSum;
+    long removeSum;
+    //1-6번 문제
+    private void fnc6(int p, int[] array, Set<Integer> current, List<Set<Integer>> list, int last, Set<Integer> remove,List<Set<Integer>> res) {
+        if (p >= last) {
+            list.add(new TreeSet<>(current));
+            
+            /*
+            addSum = current.stream().mapToLong(Integer::longValue).sum();
+            removeSum = remove.stream().mapToLong(Integer::longValue).sum();
+            //System.out.println(current +"addSum::  "+addSum+" ,, "+remove+"removeSum::  "+removeSum);
+            if(addSum==removeSum){
+                //System.out.println(current+" ,, "+remove);
+                res.add(new TreeSet<>(current));
+            }*/
+            return;
+        }
+
+        // 포함
+        current.add(array[p]);
+        //remove.remove(array[p]);
+        fnc6(p + 1, array, current, list, last,remove,res);
+        // 미포함
+        current.remove(array[p]);
+        //remove.add(array[p]);
+        fnc6(p + 1, array, current, list, last,remove,res);
+
     }
 }
 
@@ -89,6 +142,7 @@ class Main{
         Scanner sc = new Scanner(System.in);
         int n = sc.nextInt();
         SelfKit solution1 = new SelfKit();
-        System.out.print(Arrays.toString(solution1.solution(n)));
+        Arrays.toString(solution1.solution(n));
+
     }
 }
