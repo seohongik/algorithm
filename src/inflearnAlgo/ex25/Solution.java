@@ -23,8 +23,8 @@ public class Solution {
         return result;
     }
 
-    public int answer(int n) {
-        return 0;
+    public int[] answer(int[] arrayA, int[] arrayB) {
+        return null;
     }
 }
 
