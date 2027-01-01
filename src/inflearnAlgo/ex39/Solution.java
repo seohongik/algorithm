@@ -1,18 +1,9 @@
 package inflearnAlgo.ex39;
 
-import java.util.Objects;
 import java.util.Scanner;
 import java.util.Stack;
 
 public class Solution {
-
-    /*
-352+*9-
-
-3*(5+2)-9
-
-12
-    * */
 
     public int solution(String str) {
 
@@ -49,7 +40,6 @@ class Main {
         Solution solution = new Solution();
         Scanner sc = new Scanner(System.in);
         String str = sc.next();
-
         System.out.print(solution.solution(str));
     }
 }
